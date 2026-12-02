@@ -27,5 +27,23 @@ for(let key in obj){
     console.log(key , obj[key]);
 }
 
+// filter 
 
+let g = [1,2,3,4,5,6];
+let h = g.filter( (num) => {
+    return num > 4;
+});
+console.log(h);
 
+// map
+let i = g.map((a) => a+2);
+console.log(i);
+
+//reduce 
+const nums = [1,2,3];
+const total = nums.reduce( (acc,current) => {
+    console.log(acc);
+    return acc + current
+}, 0);
+
+console.log(total)
