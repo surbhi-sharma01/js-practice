@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dom</title>
+</head>
+<body style="background-color:black; color:white;">
+
+    <div class="parent">
+        <div class="day">monday</div>
+        <div class="day">tuesday</div>
+        <div class="day">wednesday</div>
+        <div class="day">thursday</div>
+    </div>
+
+    <script>
+
+        // .children -> returns a html collection
+        let parent = document.querySelector('.parent');
+        console.log(parent.children);
+        console.log(parent.children[0]);
+        console.log(parent.children[0].innerHTML);
+        console.log(parent.children.length);
+
+        // .childnodes -> node list returns
+        console.log(parent.childNodes);
+
+        // .firstElementChild
+        console.log(parent.firstElementChild);
+        console.log(parent.firstElementChild.innerHTML);
+
+        // .lastElementChild
+        console.log(parent.lastElementChild);
+        console.log(parent.lastElementChild.innerHTML);
+
+        // .firstChild -> first child node
+        console.log(parent.firstChild);
+        console.log(parent.firstChild.innerHTML);
+
+        // .lastChild -> last child node
+        console.log(parent.lastChild);
+        console.log(parent.lastChild.innerHTML);
+
+    </script>
+    
+</body>
+</html>
