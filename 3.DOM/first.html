@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM practice</title>
+    <style>
+        body{
+            background-color : black;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-class" id="bg-id">
+
+        <h1 class="heading" id = "heading-id">
+            Dom learning <span style="display: none;">balle balle</span>
+        </h1>
+
+        <h1>Korean drama</h1>
+
+        <p> Lorem ipsum, dolor sit amet. </p>
+
+    </div>
+
+    <script>
+
+        // dom 
+        // document.getElementsByClassName("heading")[0].innerHTML = "la la la.....";
+
+        console.log(document.getElementById("bg-id").id);
+        console.log(document.getElementById("bg-id").className);
+        console.log(document.getElementById("bg-id").getAttribute('class'));
+        console.log(document.getElementById("bg-id").setAttribute('class', 'new-class'));
+        console.log(document.getElementById("bg-id").style.color = "brown");
+
+        console.log(document.getElementById("heading-id").innerHTML);
+        console.log(document.getElementById("heading-id").innerText);
+        console.log(document.getElementById("heading-id").textContent);
+
+        // query selector
+        console.log(document.querySelector('.heading')); // class
+        console.log(document.querySelector('#heading-id')); // id
+        console.log(document.querySelector('h1')); // element
+
+        // query selector all -> returns a node list
+        console.log(document.querySelectorAll('.heading')); // class
+        console.log(document.querySelectorAll('#heading-id')); // id
+        console.log(document.querySelectorAll('h1')); // element
+        let nodelists = document.querySelectorAll('h1');
+        nodelists.forEach((el)=>{
+            el.style.fontSize = "50px";
+        });
+
+        // get elements by class name -> returns a html collection -> no foreach can be applied
+
+        console.log(document.getElementsByClassName('heading')); // class
+        console.log(document.getElementsByClassName('heading')[0]); // class
+    
+        Array.from(document.getElementsByClassName('heading')).forEach((el)=>{
+            el.style.color = "red";
+        });
+
+    </script>
+    
+</body>
+</html>
