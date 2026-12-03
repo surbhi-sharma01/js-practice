@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dom practice</title>
+</head>
+<body>
+    
+    <ul class="languages">
+        <li>Java</li>
+        <li>c++</li>
+    </ul>
+
+    <script>
+
+        function addLanguage(langName){
+            let list = document.querySelector('.languages');
+
+            let newLi = document.createElement('li');
+            let text = document.createTextNode(langName);
+            newLi.appendChild(text);
+            list.appendChild(newLi);
+
+            console.log(list.innerHTML);
+
+        }
+
+        addLanguage('Python');
+        addLanguage('JavaScript');
+
+        // edit
+
+        let li = document.querySelector('li:nth-child(2)');
+        let newEL = document.createElement('li');
+        newEL.textContent = 'hello' ;
+        li.replaceWith(newEL);
+
+        // remove
+        let li2 = document.querySelector('li:last-child');
+        li2.remove();
+
+
+    </script>
+</body>
+</html>
