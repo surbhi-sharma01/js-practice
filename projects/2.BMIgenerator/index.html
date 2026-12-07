@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Generator</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background-color: rgb(209, 157, 166);
+            color: rgb(100, 63, 54);
+            font-family: Arial, Helvetica, sans-serif;
+             display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+        .bmiForm{
+            margin: 50px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(235, 205, 205);
+            gap : 20px;
+            height: 500px;
+            width: 400px;
+        }
+        .guide{
+            margin-bottom: 10px;
+            padding: 20px;
+            background-color: rgb(252, 249, 249);
+            border-radius: 20px;
+            font-size: 15px;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 5px;
+        }
+        .calculateButton{
+            padding: 10px;
+            border: 3px solid rgb(100, 63, 54);
+            border-radius: 10px;
+            color: rgb(100, 63, 54);
+            font-size: 20px;
+            font-family:'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        .calculateButton:hover{
+            background-color: rgb(100, 63, 54);
+            color: rgb(235, 205, 205);
+        }
+
+    </style>
+</head>
+<body>
+    <h1>BMI Calculator</h1>
+    <form class="bmiForm">
+        <div class="heightContainer">
+            <label for="height">Height in cm : </label>
+            <input type="text" id="height">
+        </div>
+        <div class="weightContainer">
+            <label for="weight">Weight in kg : </label>
+            <input type="text" id="weight">
+        </div>
+        <div class="submitButton">
+            <button class="calculateButton">Calculate</button>
+        </div>
+
+        <p id="result"></p>
+        <div class="guide">
+            <h2>BMI weight Guide</h2>
+            <p>Underweight: BMI less than 18.5</p>
+            <p>Normal weight: BMI between 18.5 and 24.9</p>
+            <p>Overweight: BMI between 25 and 29.9</p>
+            <p>Obesity: BMI of 30 or greater</p>
+        </div>
+       
+    </form>
+
+    
+
+    <script src="bmi.js"></script>
+
+
+</body>
+</html>
