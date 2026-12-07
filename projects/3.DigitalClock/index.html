@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0; 
+            box-sizing : border-box;
+        }
+
+        body{
+            background-color: rgb(5, 31, 5);
+            color : green;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align : center;
+            margin: 150px;
+        }
+
+        .heading{
+            margin: 30px;
+            font-size: 50px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        .clock-container{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 50px;
+            font-size: 30px;
+            gap: 20px;
+        }
+
+        .display-time{
+            background-color: green;
+            height: 80px;
+            width: 250px;
+            border-radius: 10px;
+            color: rgb(5, 31, 5);
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="heading"> DIGITAL CLOCK </h1>
+
+    <div class="clock-container">
+        <p>Your local time</p>
+        <div class="display-time"></div>
+    </div>
+
+    <script src="clock.js"></script>
+    
+</body>
+</html>
