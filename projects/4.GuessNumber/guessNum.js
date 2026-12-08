@@ -4,6 +4,8 @@ let randomNo = Math.floor(Math.random()*100) + 1;
 console.log(randomNo);
 
 let resultPlace = document.querySelector('.result');
+let playAgainButton = document.querySelector('#playAgain');
+playAgainButton.style.display = "none";
 
 
 let previousArray = [];
@@ -30,7 +32,7 @@ document.querySelector('#inputForm').addEventListener('submit', (e) => {
             previousArray.push(userGuess);
             totalGuess--;
 
-            displayResults(resultSHOW(userGuess), previousArray, totalGuess);
+            displayResults(resultSHOW(userGuess));
 
         }
     }
@@ -54,8 +56,12 @@ function checkValidity(guess){
 function resultSHOW(guess){
 
     if(totalGuess === 0 && guess !== randomNo){
-            gameoverFunc();
-            return `Game Over! The number was ${randomNo}`;
+        gameoverFunc();
+
+        playAgainButton.style.display = "block";
+        
+
+        return `Game Over! The number was ${randomNo}`;
                 
     }
 
@@ -67,7 +73,11 @@ function resultSHOW(guess){
     }
     else if(guess === randomNo){
         gameoverFunc();
-        return `CONGO!!<br>You guessed it correctly!!`;
+        
+        playAgainButton.style.display = "block";
+      
+
+        return `CONGO!!<br>You guessed it correctly!! `;
     }
 
    
@@ -77,13 +87,35 @@ function gameoverFunc(){
     gameover = true;
     document.querySelector('#no').disabled = true;
     document.querySelector('#submitButton').disabled = true;
+
 }
 
-function displayResults(resultString, prevArr, remainChance){
+function displayResults(resultString){
 
     resultPlace.innerHTML = resultString;
-    previousPlace.innerHTML = `${prevArr}`
-    guessPlace.innerHTML = `${remainChance}`
+    previousPlace.innerHTML = `${previousArray}`
+    guessPlace.innerHTML = `${totalGuess}`
+
+    // make input field empty
+    document.querySelector('#no').value = "";
+
 
 }
+
+
+    playAgainButton.addEventListener("click", (e)=>{
+        totalGuess = 10;
+        previousArray = [];
+        gameover = false;
+        document.querySelector('#no').disabled = false;
+        document.querySelector('#submitButton').disabled = false;
+
+        // new number generated
+        randomNo = Math.floor(Math.random()*100) + 1;
+
+        playAgainButton.style.display = "none";
+
+        displayResults("");
+    });
+    
 
