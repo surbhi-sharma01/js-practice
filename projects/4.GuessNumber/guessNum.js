@@ -26,48 +26,64 @@ document.querySelector('#inputForm').addEventListener('submit', (e) => {
         let userGuess = Number(document.querySelector('#no').value);
 
         // checking 
-        if(userGuess < 1 || userGuess > 100 ){
-            resultPlace.innerHTML = "Please enter a number between 1 and 100 only";
-        }
-        else if(!Number.isInteger(userGuess)){
-            resultPlace.innerHTML = "Please enter a valid number";
-        }
-        else{
-
+        if(checkValidity(userGuess)){
             previousArray.push(userGuess);
-
-            if(userGuess > randomNo){
-                resultPlace.innerHTML = `Wrong guess! Go Lower👇`;
-            }
-            else if(userGuess < randomNo){
-                resultPlace.innerHTML = `Wrong guess! Go Higher👆`;
-            }
-            else{
-                resultPlace.innerHTML = `CONGO!!<br>You guessed it correctly!!`;
-                gameover = true;
-                document.querySelector('#no').disabled = true;
-                document.querySelector('#submitButton').disabled = true;
-            }
-
-            previousPlace.innerHTML = `${previousArray}`;
-            console.log(previousArray);
             totalGuess--;
-            guessPlace.innerHTML = `${totalGuess}`;
 
-            if(totalGuess === 0 && userGuess !== randomNo){
-                resultPlace.innerHTML = `Game Over! The number was ${randomNo}`;
-                gameover = true;
-                document.querySelector('#no').disabled = true;
-                document.querySelector('#submitButton').disabled = true;
-            }
+            displayResults(resultSHOW(userGuess), previousArray, totalGuess);
 
         }
     }
-    else{
-        resultPlace.innerHTML = `You are out of chances!! The random Number was ${randomNo}`
-
-    }
-   
-    
-
 });
+
+// functions
+
+function checkValidity(guess){
+    if(!Number.isInteger(guess)){
+        resultPlace.innerHTML = "Please enter a valid number";
+        return false;
+    }
+    else if(guess < 1 || guess > 100){
+        resultPlace.innerHTML = "Please enter a number between 1 and 100 only";
+        return false;
+    }
+
+    return true;
+}
+
+function resultSHOW(guess){
+
+    if(totalGuess === 0 && guess !== randomNo){
+            gameoverFunc();
+            return `Game Over! The number was ${randomNo}`;
+                
+    }
+
+    if(guess > randomNo){
+        return "Wrong Guess!! Go Lower👇";
+    }
+    else if(guess < randomNo){
+        return "Wrong Guess!! Go Higher👆";
+    }
+    else if(guess === randomNo){
+        gameoverFunc();
+        return `CONGO!!<br>You guessed it correctly!!`;
+    }
+
+   
+}
+
+function gameoverFunc(){
+    gameover = true;
+    document.querySelector('#no').disabled = true;
+    document.querySelector('#submitButton').disabled = true;
+}
+
+function displayResults(resultString, prevArr, remainChance){
+
+    resultPlace.innerHTML = resultString;
+    previousPlace.innerHTML = `${prevArr}`
+    guessPlace.innerHTML = `${remainChance}`
+
+}
+
