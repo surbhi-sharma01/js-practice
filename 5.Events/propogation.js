@@ -30,5 +30,18 @@ child.addEventListener('click',(e) => {
 
 // move from parent to child
 
+// 3. to stop propogation
+
+
+parent.addEventListener('click', (e) => {
+    console.log(`I'm Parent`);
+}, false);
+
+child.addEventListener('click',(e) => {
+    console.log(`I'm Child`);
+
+    e.stopPropagation();
+    
+}, false);
 
 
