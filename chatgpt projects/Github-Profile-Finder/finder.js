@@ -11,11 +11,27 @@ document.querySelector('.searchBtn').addEventListener('click', (e)=>{
 
     fetch(`https://api.github.com/users/${username}`)
     .then((response)=>{
-        return response.json();
+
+        if(response.ok)
+         return response.json();
+        else
+            throw new Error('username not found');
+
     })
     .then((rs)=>{
         console.log(rs);
+        displayProfile(rs);
+    })
+    .catch((err)=>{
+        console.log(err);
 
+        document.querySelector('.profile').innerHTML = `<h3>${err.message}</h3>`
+    })
+
+})
+
+
+function displayProfile(rs){
         document.querySelector('#git-photo').src = rs.avatar_url;
         document.querySelector('#name').textContent = rs.name || "Name is not available";
         document.querySelector('#username').textContent = "@" + rs.login || "username not available";
@@ -41,10 +57,4 @@ document.querySelector('.searchBtn').addEventListener('click', (e)=>{
         document.querySelector('.github').innerHTML = `<i class="fa-brands fa-github"></i> <a href="${rs.html_url}">Github</a>`;
 
         document.querySelector('.profile').style.display = 'grid';
-    })
-    .catch((err)=>{
-        console.log(err);
-    })
-
-})
-
+}
