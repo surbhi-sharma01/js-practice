@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GITHUB PROFILE FINDER</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+</head>
+<body>
+
+    <div class="navBar">
+
+        <div class="logo">
+         <img src="imag/logo.png" alt="logo" height="50px" width="200px">
+        </div>
+
+        <nav class="links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#github">GitHub</a>
+        </nav>
+        
+
+    </div>
+
+   
+
+    <div class="headings">
+        <h1>Discover Developers Around the World</h1>
+       <h5>Explore GitHub profiles, repositories and developer activity</h5>
+    </div>
+    
+
+    <div class="search">
+        <input id="searchInput" type="text" placeholder="Enter github username here...">
+        <button class="searchBtn" type="button">🔍</button>
+    </div>
+
+    <div class="profile">
+       <img alt="profile-photo" src="" id="git-photo" height="78px" width="78px">
+
+       <div class="info">
+
+        <div class="basic">
+            
+            <div class="user-info">
+                <h1 id="name"></h1>
+                <p id="username"></p>
+            </div>
+
+            <div class="joined">
+                <p id="date"></p>
+            </div>
+        
+        </div>
+         
+        <div class="biog">
+            <p id="bio"></p>
+        </div>
+       </div>
+
+       <div class="details">
+            <span>
+                <h6>Followers</h6>
+                <p id="followers"></p>
+            </span>
+
+            <span>
+                <h6>Following</h6>
+                <p id="following"></p>
+            </span>
+
+            
+            <span>
+                <h6>Repositories</h6>
+                <p id="repos"></p>
+            </span>
+       </div>
+
+       <div class="contacts">
+         <p class="location"></p>
+         <p class="twitter"></p>
+         <p class="gitBlog"></p>
+         <p class="github"></p>
+       </div>
+    </div>
+
+    <script src='finder.js'></script>
+    
+</body>
+</html>
